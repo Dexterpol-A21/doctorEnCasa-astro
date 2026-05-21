@@ -1,0 +1,75 @@
+---
+---
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+<div class="w-full h-[500px] bg-white border-2 border-dark rounded-brutal shadow-brutal p-2" id="map-container">
+    <div id="map" class="w-full h-full z-10 border border-dark/20"></div>
+</div>
+
+<script>
+    import L from 'leaflet';
+
+    // Fix default icon issue in Leaflet with webpack/bundlers
+    // Often needed in Astro/Vite contexts if markers don't show
+    /* 
+       Note: We are loading CSS in Layout.astro. 
+       Images might need explicit URL handling if they fail to load.
+    */
+
+    function initMap() {
+        const mapElement = document.getElementById('map');
+        if (!mapElement) return;
+
+        const map = L.map('map', {
+            scrollWheelZoom: false, // Prevent scroll hijacking
+            dragging: true
+        }).setView([19.72, -99.04], 11);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 18
+        }).addTo(map);
+
+        // Copied coordinates from original
+        const coverageCoords = [
+            [19.6450, -99.1650], [19.6300, -99.1550], [19.6100, -99.1400],
+            [19.5850, -99.1100], [19.5700, -99.0700], [19.5600, -99.0500],
+            [19.5550, -99.0300], [19.5700, -98.9900], [19.5850, -98.9500],
+            [19.6050, -98.9150], [19.6200, -98.9200], [19.6500, -98.9200],
+            [19.7000, -98.9100], [19.7500, -98.9200], [19.8000, -98.9400],
+            [19.8400, -98.9600], [19.8600, -98.9900], [19.8700, -99.0300],
+            [19.8600, -99.0700], [19.8400, -99.1000], [19.8100, -99.1200],
+            [19.7800, -99.1300], [19.7400, -99.1450], [19.7000, -99.1500],
+            [19.6700, -99.1600], [19.6450, -99.1650]
+        ];
+
+        L.polygon(coverageCoords, {
+            color: '#005691',
+            weight: 2,
+            fillColor: '#005691',
+            fillOpacity: 0.1
+        }).addTo(map);
+
+        // Markers
+        const locations = [
+            { coords: [19.6349, -99.1071], title: "Coacalco" },
+            { coords: [19.6011, -99.0610], title: "Ecatepec" },
+            { coords: [19.7133, -98.9636], title: "Tecámac" },
+            { coords: [19.6818, -99.0106], title: "Ojo de Agua" },
+            { coords: [19.7332, -99.0560], title: "Nextlalpan" },
+            { coords: [19.7967, -99.0992], title: "Zumpango" },
+            { coords: [19.8460, -98.9828], title: "Tizayuca" },
+            { coords: [19.6879, -99.0534], title: "Tonanitla" },
+            { coords: [19.6070, -98.9215], title: "Tepexpan" },
+            { coords: [19.6850, -99.1280], title: "Tultepec" }
+        ];
+
+        locations.forEach(loc => {
+            L.marker(loc.coords as [number, number]).addTo(map)
+             .bindPopup(`<b>${loc.title}</b><br>Cobertura confirmada`);
+        });
+    }
+
+    // Run on client load
+    initMap();
+</script>

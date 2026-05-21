@@ -1,0 +1,22 @@
+---
+import { PricingCards } from './PricingCards';
+import { MobilePricingStack } from './MobilePricingStack';
+---
+<section id="pricing" class="py-10 md:py-20 bg-emerald-50/50 border-t-2 border-dark">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-6 md:mb-16">
+      <h2 class="font-heading text-3xl md:text-4xl font-bold text-slate-900 mb-4">Precios Claros</h2>
+      <p class="text-slate-600">Sin sorpresas. Conoce nuestros costos base.</p>
+    </div>
+
+    <!-- Mobile Stack -->
+    <div class="block md:hidden">
+       <MobilePricingStack client:visible />
+    </div>
+
+    <!-- Desktop Cards -->
+    <div class="hidden md:block">
+      <PricingCards client:visible />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { HeaderCardNav } from '../components/HeaderCardNav.tsx';
+import DotGrid from '../components/DotGrid.astro';
+import Hero from '../components/Hero.astro';
+import PromoVph from '../components/PromoVph.astro';
+import Services from '../components/Services.astro';
+import Pricing from '../components/Pricing.astro';
+import Map from '../components/Map.astro';
+import { ContactCTA } from '../components/ContactCTA';
+import { MobilePartnersGallery } from '../components/MobilePartnersGallery';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  "name": "Doctor en Casa",
+  "image": "https://www.doctorencasa.org/images/logosinfondocortado.png",
+  "description": "Servicios médicos a domicilio en Coacalco y Ecatepec. Consultas, inyecciones y curaciones en la comodidad de tu hogar.",
+  "@id": "https://www.doctorencasa.org",
+  "url": "https://www.doctorencasa.org",
+  "telephone": "+525646719162",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Servicio a Domicilio",
+    "addressLocality": "Coacalco",
+    "addressRegion": "MEX",
+    "postalCode": "55700",
+    "addressCountry": "MX"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Coacalco" },
+    { "@type": "City", "name": "Ecatepec" },
+    { "@type": "City", "name": "Tultitlán" },
+    { "@type": "City", "name": "Tultepec" }
+  ],
+  "priceRange": "$$",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+  },
+  "sameAs": [
+    "https://facebook.com/share/12LE6H7Rtn1/"
+  ]
+};
+---
+
+<Layout
+  title="Doctor en Casa | Médico a Domicilio en Coacalco y Ecatepec"
+  description="¿Buscas doctor a domicilio? Llevamos atención médica profesional, inyecciones y curaciones directamente a tu hogar. Sin tráfico, sin esperas. ¡Agenda hoy!"
+  schema={schema}
+>
+	<HeaderCardNav client:idle />
+  
+  <DotGrid
+    dotSize={3}
+    gap={28}
+    baseColor="#cbd5e1"
+    activeColor="#38bdf8"
+    proximity={120}
+    shockRadius={100}
+    shockStrength={12}
+  />
+  
+  <main class="pb-12">
+    <Hero />
+    <PromoVph />
+    <Services />
+    <Pricing />
+    
+    <section id="coverage" class="py-20 bg-white/60 border-t-2 border-dark">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="font-heading text-3xl md:text-4xl font-bold text-slate-900 mb-4">Zona de Cobertura</h2>
+          <p class="text-slate-600">Llegamos hasta donde estés en estas zonas.</p>
+        </div>
+        <Map />
+      </div>
+    </section>
+    <ContactCTA 
+        title="¿Necesitas atención médica?"
+        buttonText="Solicitar Servicio"
+        whatsappLink="https://wa.me/525646719162?text=Hola,%20quisiera%20agendar%20un%20servicio%20m%C3%A9dico"
+        sectionClassName="bg-primary"
+    >
+        <div slot="subtitle">
+            Agenda una consulta o servicio médico en minutos. <br class="hidden md:block"/>
+            <span class="font-bold text-blue-800 bg-blue-100 px-2 rounded">Sin filas, sin tráfico y en tu hogar.</span>
+        </div>
+    </ContactCTA>
+  </main>
+</Layout>

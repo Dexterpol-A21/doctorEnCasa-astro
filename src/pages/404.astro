@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DotGrid from '../components/DotGrid.astro';
+---
+
+<Layout title="Página no encontrada - Doctor en Casa" description="Lo sentimos, la página que buscas no existe.">
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <DotGrid
+        dotSize={3}
+        gap={28}
+        baseColor="#cbd5e1"
+        activeColor="#38bdf8"
+        proximity={120}
+        shockRadius={100}
+        shockStrength={12}
+    />
+  </div>
+
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4 text-center">
+    
+    <div class="bg-white/80 backdrop-blur-md border-4 border-dark rounded-brutal shadow-brutal p-8 md:p-12 max-w-2xl w-full">
+        
+        <h1 class="font-heading text-8xl md:text-9xl font-black text-dark mb-4 text-transparent bg-clip-text bg-gradient-to-r from-primary to-rose-500">
+            404
+        </h1>
+        
+        <h2 class="font-heading text-2xl md:text-3xl font-bold text-dark mb-6">
+            ¡Ups! Página fuera de servicio
+        </h2>
+        
+        <p class="text-slate-600 text-lg md:text-xl font-medium mb-8 leading-relaxed">
+            Parece que la página que buscas no existe o se ha movido de lugar. <br/>
+            No te preocupes, nuestros doctores siguen disponibles.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/" class="px-8 py-3 bg-primary text-white font-bold text-lg rounded-lg border-2 border-dark shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all">
+                Volver al Inicio
+            </a>
+            <a href="/contacto" class="px-8 py-3 bg-white text-dark font-bold text-lg rounded-lg border-2 border-dark shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all">
+                Contactar Soporte
+            </a>
+        </div>
+
+    </div>
+
+  </main>
+</Layout>

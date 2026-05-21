@@ -1,0 +1,24 @@
+---
+import { ServicesBento, MobileServicesCarousel } from './ServicesBento';
+---
+
+<section id="services" class="py-20 bg-primary/5 border-t-2 border-dark">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="font-heading text-3xl md:text-4xl font-bold text-slate-900 mb-4">Servicios Médicos a Domicilio</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto">
+        Llevamos el consultorio a tu casa. Cubrimos una amplia gama de necesidades médicas primarias.
+      </p>
+    </div>
+
+    <!-- Mobile Carousel -->
+    <div class="block md:hidden">
+        <MobileServicesCarousel client:visible />
+    </div>
+
+    <!-- Desktop Bento -->
+    <div class="hidden md:block">
+        <ServicesBento client:visible />
+    </div>
+  </div>
+</section>

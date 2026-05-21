@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { HeaderCardNav } from '../components/HeaderCardNav.tsx';
+import { ServicesBento, MobileServicesCarousel } from '../components/ServicesBento';
+import DotGrid from '../components/DotGrid.astro';
+import { ContactCTA } from '../components/ContactCTA';
+---
+
+<Layout title="Servicios Médicos a Domicilio - Doctor en Casa" description="Conoce nuestra gama de servicios médicos a domicilio: consultas, inyecciones, recetas y certificados.">
+  <HeaderCardNav client:load />
+
+  <DotGrid
+    dotSize={3}
+    gap={28}
+    baseColor="#0f172a20"
+    activeColor="#005691"
+    proximity={120}
+    shockRadius={100}
+    shockStrength={12}
+    backgroundColor="bg-slate-50"
+  />
+
+  <main class="relative z-10 pt-28 pb-20">
+    <!-- Mobile Back Button -->
+    <div class="absolute top-4 left-4 z-20 md:hidden">
+        <a href="/" class="inline-flex items-center justify-center p-2 bg-white/50 backdrop-blur rounded-full text-slate-500 hover:text-dark transition-colors border border-slate-200 shadow-sm">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        </a>
+    </div>
+
+    <div class="container mx-auto px-4 text-center mb-16">
+        <h1 class="font-heading text-4xl md:text-5xl font-black text-dark mb-6">
+            Nuestros Servicios
+        </h1>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto font-medium">
+            Llevamos atención médica profesional y humanizada directamente a la comodidad de tu hogar.
+        </p>
+    </div>
+
+    <div class="container mx-auto px-4 mb-20">
+         <div class="block md:hidden">
+            <MobileServicesCarousel client:visible />
+         </div>
+         <div class="hidden md:block">
+            <ServicesBento client:visible />
+         </div>
+    </div>
+
+    <ContactCTA 
+        title="¿Necesitas atención médica?"
+        buttonText="Solicitar Servicio"
+        whatsappLink="https://wa.me/525646719162?text=Hola,%20quisiera%20agendar%20un%20servicio%20m%C3%A9dico"
+        sectionClassName="bg-primary"
+    >
+        <div slot="subtitle">
+            Agenda una consulta o servicio médico en minutos. <br class="hidden md:block"/>
+            <span class="font-bold text-indigo-800 bg-indigo-100 px-2 rounded">Sin filas, sin tráfico y en tu hogar.</span>
+        </div>
+    </ContactCTA>
+
+  </main>
+</Layout>

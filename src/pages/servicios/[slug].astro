@@ -1,0 +1,196 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { HeaderCardNav } from '../../components/HeaderCardNav';
+import DotGrid from '../../components/DotGrid.astro';
+import { services } from '../../data/services';
+import { TbStethoscope, TbActivity, TbVaccine, TbFileDescription, TbBandage, TbCertificate } from "react-icons/tb";
+
+export async function getStaticPaths() {
+  return services.map(service => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+
+const iconMap = {
+  "IconStethoscope": TbStethoscope,
+  "IconHeartRateMonitor": TbActivity,
+  "IconNeedle": TbVaccine,
+  "IconPrescription": TbFileDescription,
+  "IconBandage": TbBandage,
+  "IconCertificate": TbCertificate
+};
+
+const Icon = iconMap[service.icon] || TbStethoscope;
+---
+
+<Layout title={`${service.title} a Domicilio - Doctor en Casa`} description={service.shortDescription}>
+  <div class={`fixed inset-0 pointer-events-none z-0 ${service.colorClass}`} style={`view-transition-name: card-${service.slug}`}></div>
+  <div class="fixed inset-0 pointer-events-none z-0" id="spotlight-layer"></div>
+
+  <HeaderCardNav client:load />
+
+  <DotGrid
+    dotSize={3}
+    gap={28}
+    baseColor="#0f172a15" 
+    activeColor="#005691"
+    proximity={120}
+    shockRadius={100}
+    shockStrength={12}
+    backgroundColor="transparent"
+  />
+
+  <main class="relative z-10 pb-12">
+    
+    <!-- Service Hero -->
+    <section class="relative overflow-hidden bg-transparent pt-32 pb-8">
+        <!-- Back Button -->
+        <div class="container mx-auto px-4 mb-6 md:absolute md:top-32 md:left-0 md:mb-0 z-20 pointer-events-none">
+            <div class="max-w-7xl mx-auto w-full px-4">
+                 <a href="/servicios" onclick="if(document.referrer.includes(window.location.host)){ history.back(); return false; }" class="inline-flex items-center gap-2 text-slate-500 hover:text-dark font-bold transition-colors pointer-events-auto cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                    Volver
+                </a>
+            </div>
+        </div>
+
+         <!-- Decos -->
+        <div 
+            class="absolute top-0 right-0 w-[40rem] h-[40rem] text-dark/5 opacity-20 translate-x-1/3 -translate-y-1/3 z-0 pointer-events-none rotate-12"
+            style={`view-transition-name: bg-icon-${service.slug}`}
+        >
+             <Icon className="w-full h-full" />
+        </div>
+        
+        <div class="container mx-auto px-4 text-center relative z-10 flex flex-col items-center">
+            
+            <div class="w-20 h-20 mb-6 text-primary" style={`view-transition-name: icon-${service.slug}`}>
+                <Icon className="w-full h-full" />
+            </div>
+
+            <h1 class="font-heading text-4xl md:text-6xl font-black text-dark mb-6" style={`view-transition-name: title-${service.slug}`}>
+                {service.title}
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto font-medium leading-relaxed">
+                {service.description}
+            </p>
+        </div>
+    </section>
+
+    <!-- Content Split -->
+    <section class="container mx-auto px-4 mb-20">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Main Info Card -->
+            <div class="bg-white/80 backdrop-blur-md border-2 border-dark rounded-brutal shadow-brutal overflow-hidden mb-8">
+                
+                <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x-2 divide-dark">
+                    
+                    <!-- Features -->
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl font-bold text-dark mb-6 flex items-center gap-3">
+                            <svg class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            ¿Qué incluye?
+                        </h3>
+                        <ul class="space-y-4">
+                            {service.features.map(feature => (
+                                <li class="flex items-start gap-3 text-slate-700 font-medium group">
+                                    <span class="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0 group-hover:scale-125 transition-transform"></span>
+                                    {feature}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <!-- Benefits -->
+                    <div class="p-8 bg-slate-50/50">
+                        <h3 class="font-heading text-xl font-bold text-dark mb-6 flex items-center gap-3">
+                             <svg class="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            Beneficios
+                        </h3>
+                        <ul class="space-y-3">
+                            {service.benefits.map(benefit => (
+                                <li class="flex items-center gap-3 text-slate-700 text-sm md:text-base">
+                                    <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                                    {benefit}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Footer of Card: CTA -->
+                <div class="p-8 border-t-2 border-dark bg-slate-50 flex flex-col md:flex-row items-center justify-between gap-6">
+                     <div>
+                        <p class="font-bold text-dark text-lg">¿Listo para agendar?</p>
+                        <p class="text-slate-500 text-sm">Respuesta rápida vía WhatsApp</p>
+                    </div>
+                     <a href={`https://wa.me/525646719162?text=Hola,%20me%20interesa%20el%20servicio%20de%20${encodeURIComponent(service.title)}`} target="_blank" class="inline-flex items-center gap-2 px-8 py-3 bg-primary text-white font-black text-lg border-2 border-dark rounded-lg shadow-brutal hover:shadow-none hover:translate-x-[1px] hover:translate-y-[1px] transition-all uppercase tracking-wide whitespace-nowrap">
+                        Agendar Cita
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+  </main>
+
+  <script is:inline define:vars={{ spotlightColor: service.spotlightColor }}>
+  function initSpotlight() {
+    const layer = document.getElementById('spotlight-layer');
+    if (!layer) return;
+
+    // Initial state
+    layer.style.opacity = '0';
+    layer.style.transition = 'opacity 0.3s ease';
+
+    function handleMouseMove(e) {
+        if (!layer) return;
+        layer.style.opacity = '1';
+        const x = e.clientX;
+        const y = e.clientY;
+        
+        // We use the same gradient logic as SpotlightCard
+        // spotlightColor comes from server-side props via define:vars
+        layer.style.background = `radial-gradient(circle at ${x}px ${y}px, ${spotlightColor}, transparent 80%)`;
+    }
+
+    function handleMouseLeave() {
+        if (!layer) return;
+        layer.style.opacity = '0';
+    }
+
+    // Attach to window or document body
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseleave', handleMouseLeave);
+
+    // Cleanup function stored on element to remove listeners if needed (optional for simple pages)
+    // But since ViewTransitions swaps body, listeners might accumulate if attached to document?
+    // Actually, document listeners persist across SPA navigation if not removed.
+    // Better to attach to the main element if possible, or handle cleanup.
+    
+    // With Astro ViewTransitions, scripts run once per page load usually, but 'is:inline' runs every time HTML is swapped in?
+    // Actually yes, is:inline inside the body runs on swap. 
+    // We should be careful not to duplicate listeners.
+    
+    // A safer way with ViewTransitions:
+    document.addEventListener('astro:before-swap', () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseleave', handleMouseLeave);
+    }, { once: true });
+  }
+
+  // Run on load
+  initSpotlight();
+  
+  // Re-run on ViewTransition navigation end (if needed, but is:inline usually handles it)
+  document.addEventListener('astro:page-load', initSpotlight);
+</script>
+</Layout>

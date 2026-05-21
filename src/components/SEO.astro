@@ -1,0 +1,70 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+  schema?: object;
+}
+
+const siteUrl = "https://www.doctorencasa.org";
+
+const {
+  title,
+  description,
+  image = "/images/logosinfondocortado.png",
+  canonical,
+  schema
+} = Astro.props;
+
+const derivedCanonical = canonical || new URL(Astro.url.pathname, siteUrl).toString();
+const socialImage = new URL(image, siteUrl).href;
+---
+
+<!-- Global Metadata -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="manifest" href="/favicon/site.webmanifest">
+<link rel="shortcut icon" href="/favicon/favicon.ico">
+<meta name="generator" content={Astro.generator} />
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<link rel="canonical" href={derivedCanonical} />
+<meta name="robots" content="index, follow" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content={derivedCanonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:site_name" content="Doctor en Casa" />
+<meta property="og:locale" content="es_MX" />
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={derivedCanonical} />
+<meta property="twitter:title" content={title} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={socialImage} />
+
+<!-- Schema.org JSON-LD -->
+{schema && (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+)}
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500&f[]=general-sans@700,600,500,400,300&display=swap" rel="stylesheet">
+
+<!-- Keyworks (Legacy but user had them) -->
+<meta name="keywords" content="médico a domicilio, doctor en casa, consulta médica domicilio, servicios médicos Coacalco, doctor Ecatepec, médico Tecámac, inyecciones a domicilio, certificados médicos" />
+<meta name="author" content="Doctor en Casa" />
+<meta name="theme-color" content="#005691" />

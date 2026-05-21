@@ -1,0 +1,187 @@
+---
+interface Props {
+  dotSize?: number;
+  gap?: number;
+  baseColor?: string;
+  activeColor?: string;
+  proximity?: number;
+  shockRadius?: number;
+  shockStrength?: number;
+  canvasWidth?: string;
+  canvasHeight?: string;
+  backgroundColor?: string;
+}
+
+const {
+  dotSize = 3,
+  gap = 26,
+  baseColor = "#cbd5e1", // slate-300
+  activeColor = "#0ea5e9", // sky-500
+  proximity = 100,
+  shockRadius = 120,
+  shockStrength = 15,
+  canvasWidth = "100%",
+  canvasHeight = "100%",
+  backgroundColor = "bg-slate-50"
+} = Astro.props;
+---
+
+<div id="dot-grid-container" class={`fixed inset-0 -z-10 overflow-hidden ${backgroundColor}`} style={{ width: canvasWidth, height: canvasHeight }}>
+  <canvas id="dot-grid-canvas" class="block w-full h-full"></canvas>
+</div>
+
+<script define:vars={{ dotSize, gap, baseColor, activeColor, proximity, shockRadius, shockStrength }}>
+  const container = document.getElementById("dot-grid-container");
+  const canvas = document.getElementById("dot-grid-canvas");
+  const ctx = canvas.getContext("2d");
+  
+  let dots = [];
+  let width = 0;
+  let height = 0;
+  let mouse = { x: -1000, y: -1000, vx: 0, vy: 0, lastX: 0, lastY: 0, lastTime: 0 };
+  let animationId;
+
+  // Color helper
+  // We assume simple hex strings for now
+  
+  class Dot {
+    constructor(x, y) {
+      this.originX = x;
+      this.originY = y;
+      this.x = x;
+      this.y = y;
+      this.vx = 0;
+      this.vy = 0;
+    }
+
+    update(mouse) {
+      // Physics calculation
+      // 1. Calculate distance to mouse
+      const dx = mouse.x - this.x;
+      const dy = mouse.y - this.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      // 2. Interaction
+      if (dist < shockRadius) {
+        // Calculate force
+        // The closer the mouse, the stronger the push
+        // A simple inverse or linear falloff
+        const force = (shockRadius - dist) / shockRadius;
+        
+        // Direction away from mouse
+        let angle = Math.atan2(dy, dx);
+        
+        // Push force
+        // If mouse is moving fast, it imparts more momentum? 
+        // Or just static repulsion field? DotGrid usually acts like a repulsion field with inertia
+        
+        const pushForce = force * shockStrength;
+        
+        // Apply to velocity
+        this.vx += -Math.cos(angle) * pushForce;
+        this.vy += -Math.sin(angle) * pushForce;
+      }
+
+      // 3. Spring force (return to origin)
+      const springK = 0.1; // Stiffness (increased for snappier return)
+      const damping = 0.88; // Friction (increased slightly)
+
+      const ax = (this.originX - this.x) * springK;
+      const ay = (this.originY - this.y) * springK;
+
+      this.vx += ax;
+      this.vy += ay;
+      
+      this.vx *= damping;
+      this.vy *= damping;
+
+      this.x += this.vx;
+      this.y += this.vy;
+    }
+
+    draw(ctx) {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, dotSize / 2, 0, Math.PI * 2);
+      
+      // Determine color based on displacement
+      const disp = Math.sqrt(
+          Math.pow(this.x - this.originX, 2) + Math.pow(this.y - this.originY, 2)
+      );
+      
+      if (disp > 2) {
+          ctx.fillStyle = activeColor;
+      } else {
+          ctx.fillStyle = baseColor;
+      }
+      
+      ctx.fill();
+    }
+  }
+
+  function resize() {
+    width = container.clientWidth;
+    height = container.clientHeight;
+    
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.scale(dpr, dpr);
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+
+    initDots();
+  }
+
+  function initDots() {
+    dots = [];
+    // Ensure we cover the screen plus a margin because dots move
+    const step = gap + dotSize;
+    // Calculate cols/rows
+    
+    // Center it
+    // How many fit?
+    const countX = Math.ceil(width / step);
+    const countY = Math.ceil(height / step);
+    
+    const totalWidth = (countX - 1) * step;
+    const totalHeight = (countY - 1) * step;
+    
+    const startX = (width - totalWidth) / 2;
+    const startY = (height - totalHeight) / 2;
+
+    for (let i = 0; i < countX; i++) {
+      for (let j = 0; j < countY; j++) {
+        dots.push(new Dot(startX + i * step, startY + j * step));
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    
+    dots.forEach(dot => {
+      dot.update(mouse);
+      dot.draw(ctx);
+    });
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  function handleMouseMove(e) {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  }
+  
+  function handleMouseLeave() {
+      mouse.x = -1000;
+      mouse.y = -1000;
+  }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', handleMouseMove);
+
+  // Initial setup
+  resize();
+  animate();
+</script>

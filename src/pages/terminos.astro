@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { HeaderCardNav } from '../components/HeaderCardNav.tsx';
+import DotGrid from '../components/DotGrid.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Términos y Condiciones - Doctor en Casa",
+  "description": "Términos y condiciones del servicio médico a domicilio Doctor en Casa."
+};
+---
+
+<Layout
+  title="Términos y Condiciones - Doctor en Casa"
+  description="Conoce los términos y condiciones de uso de nuestros servicios médicos a domicilio."
+  schema={schema}
+>
+  <HeaderCardNav client:load />
+  <DotGrid
+    dotSize={3}
+    gap={28}
+    baseColor="#e2e8f0"
+    activeColor="#64748b"
+    proximity={120}
+    shockRadius={100}
+    shockStrength={12}
+  />
+  
+  <main class="relative pt-24 min-h-screen pb-12">
+    <!-- Mobile Back Button -->
+    <div class="absolute top-4 left-4 z-20 md:hidden">
+        <a href="/" class="inline-flex items-center justify-center p-2 bg-white/50 backdrop-blur rounded-full text-slate-500 hover:text-dark transition-colors border border-slate-200 shadow-sm">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        </a>
+    </div>
+
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="bg-white border-2 border-dark rounded-brutal shadow-brutal p-8 md:p-12">
+        <h1 class="font-heading text-3xl md:text-4xl font-bold text-dark mb-8">Términos y Condiciones de Servicio</h1>
+        
+        <div class="space-y-8 text-slate-700 leading-relaxed">
+          <section>
+            <h2 class="font-heading text-2xl font-bold text-dark mb-4">1. Aceptación de Términos</h2>
+            <p>Al utilizar los servicios de Doctor en Casa, aceptas estar sujeto a estos términos y condiciones. Si no estás de acuerdo con alguna parte de estos términos, no debes utilizar nuestros servicios.</p>
+          </section>
+
+          <section>
+            <h2 class="font-heading text-2xl font-bold text-dark mb-4">2. Descripción del Servicio</h2>
+            <p>Doctor en Casa proporciona servicios médicos a domicilio, incluyendo consultas generales, aplicación de inyecciones, curaciones, certificados médicos y otros servicios de salud en las zonas de Coacalco, Ecatepec, Tizayuca, Zumpango y Tecámac.</p>
+            <div class="mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-lg">
+              <p class="font-bold text-red-900">⚠️ ADVERTENCIA IMPORTANTE:</p>
+              <p class="text-red-800 mt-2">Nuestros servicios <strong>NO</strong> incluyen atención de emergencias médicas graves ni urgencias que pongan en peligro la vida. En caso de emergencia (dolor torácico, dificultad respiratoria severa, traumatismos graves, pérdida de consciencia, sangrados abundantes), contacte inmediatamente a los servicios de emergencia locales <strong>911</strong>.</p>
+              <p class="text-red-800 mt-2">Los servicios a domicilio son para consultas programadas y padecimientos de baja y mediana complejidad.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="font-heading text-2xl font-bold text-dark mb-4">3. Agendamiento de Citas</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Las citas se agendan por WhatsApp o llamada telefónica</li>
+              <li>Confirmación del domicilio y zona de cobertura antes de agendar</li>
+              <li>Tiempo de espera aproximado comunicado al momento de agendar</li>
+              <li>Derecho a cancelar o reagendar con al menos 2 horas de anticipación</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-heading text-2xl font-bold text-dark mb-4">4. Honorarios y Pagos</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Los precios se comunican claramente antes de la confirmación del servicio</li>
+              <li>El pago se realiza en efectivo o transferencia electrónica al momento del servicio</li>
+              <li>Los costos de medicamentos o materiales adicionales son responsabilidad del paciente</li>
+              <li>Los honorarios profesionales cubren el tiempo médico, conocimiento especializado y traslado del personal de salud, por lo que se consideran devengados al momento de iniciar la consulta, independientemente de la evolución del paciente</li>
+              <li>No se realizan reembolsos por servicios ya ejecutados conforme a la lex artis médica y estándares profesionales de atención</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-heading text-2xl font-bold text-dark mb-4">5. Responsabilidad del Paciente</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Proporcionar información médica verídica y completa</li>
+              <li>Tener disponible el historial médico relevante</li>
+              <li>Seguir las indicaciones médicas proporcionadas</li>
+              <li>Informar sobre alergias, medicamentos actuales y condiciones preexistentes</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-heading text-2xl font-bold text-dark mb-4">6. Limitación de Responsabilidad</h2>
+            <p>Doctor en Casa no se hace responsable por:</p>
+            <ul class="list-disc pl-6 space-y-2 mt-3">
+              <li>Diagnósticos incorrectos debido a información médica inexacta proporcionada por el paciente</li>
+              <li>Reacciones adversas a medicamentos prescritos previamente por otros médicos</li>
+              <li>Complicaciones derivadas del incumplimiento de indicaciones médicas</li>
+              <li>Situaciones de emergencia que requieran atención hospitalaria inmediata</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-heading text-2xl font-bold text-dark mb-4">7. Confidencialidad Médica y Expediente Clínico</h2>
+            <p>Toda la información médica del paciente se maneja con estricta confidencialidad de acuerdo con:</p>
+            <ul class="list-disc pl-6 space-y-2 mt-3">
+              <li>La Ley General de Salud</li>
+              <li>La Ley Federal de Protección de Datos Personales en Posesión de Particulares</li>
+              <li>La NOM-004-SSA3-2012 del Expediente Clínico</li>
+              <li>El secreto profesional médico establecido en el Código Penal</li>
+            </ul>
+            <p class="mt-3">El expediente clínico se elabora y resguarda conforme a los lineamientos de la norma oficial mexicana, garantizando tu derecho a la privacidad y confidencialidad médica.</p>
+          </section>
+
+          <section>
+            <h2 class="font-heading text-2xl font-bold text-dark mb-4">8. Modificaciones</h2>
+            <p>Doctor en Casa se reserva el derecho de modificar estos términos en cualquier momento. Los cambios serán efectivos inmediatamente después de su publicación en el sitio web.</p>
+          </section>
+
+          <section>
+            <h2 class="font-heading text-2xl font-bold text-dark mb-4">9. Contacto</h2>
+            <p>Para cualquier pregunta sobre estos términos, contáctanos por WhatsApp:</p>
+            <ul class="list-none space-y-2 mt-3">
+              <li><strong>WhatsApp:</strong> <a href="https://wa.me/525646719162" class="text-indigo-600 hover:underline">+52 56 4671 9162</a></li>
+            </ul>
+          </section>
+
+          <div class="mt-12 pt-8 border-t border-slate-200">
+            <p class="text-sm text-slate-500">Última actualización: Enero 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

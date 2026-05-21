@@ -1,0 +1,60 @@
+---
+const navItems = [
+  { name: 'Inicio', href: '/' },
+  { name: 'Servicios', href: '/servicios' },
+  { name: 'Precios', href: '/precios' },
+  { name: 'Cobertura', href: '/#coverage' },
+  { name: 'Nosotros', href: '/nosotros' },
+  { name: 'Contacto', href: '/contacto' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white border-b-2 border-dark/10 backdrop-blur-md">
+  <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+    <a href="#" class="flex items-center gap-2 group">
+      <img src="/images/soloLogosinfondo-color.svg" alt="Doctor en Casa Logo" class="h-10 w-auto group-hover:scale-105 transition-transform" />
+      <div class="font-heading font-bold text-2xl text-primary tracking-tight">
+        Doctor<span class="text-dark">enCasa</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex gap-8 items-center">
+      {navItems.map(item => (
+        <a href={item.href} class="text-dark font-medium hover:text-primary hover:underline decoration-2 underline-offset-4 transition-all uppercase text-sm tracking-wide">
+          {item.name}
+        </a>
+      ))}
+      <a href="https://wa.me/525646719162" target="_blank" class="px-5 py-2 bg-primary text-white font-bold border-2 border-dark shadow-brutal-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all rounded-md">
+        Agendar
+      </a>
+    </nav>
+
+    <!-- Mobile Button (Simple implementation) -->
+    <button id="mobile-menu-btn" class="md:hidden text-slate-700 p-2" aria-label="Menu">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu (Hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 top-full shadow-lg">
+    <nav class="flex flex-col p-4 gap-4">
+      {navItems.map(item => (
+        <a href={item.href} class="text-slate-600 hover:text-primary font-medium py-2 border-b border-slate-50 last:border-none">
+          {item.name}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>
